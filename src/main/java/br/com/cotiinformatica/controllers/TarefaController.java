@@ -30,9 +30,10 @@ public class TarefaController {
 	@PostMapping
 	public ResponseEntity<?> post(@RequestBody TarefaPostRequest request) {
 
+		// Capturar os dados da requisição
 		var tarefa = new Tarefa();
 
-		tarefa.setId(UUID.randomUUID());
+		tarefa.setId(UUID.randomUUID()); // gerando um ID
 		tarefa.setNome(request.getNomeTarefa());
 		tarefa.setData(LocalDate.parse(request.getDataTarefa()));
 		tarefa.setPrioridade(Prioridade.valueOf(request.getPrioridadeTarefa()));
@@ -42,7 +43,7 @@ public class TarefaController {
 
 		tarefaRepository.insert(tarefa);
 
-		return ResponseEntity.ok("Sucesso!");
+		return ResponseEntity.ok("Tarefa cadastrada com sucesso!");
 	}
 
 	/*
